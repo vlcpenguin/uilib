@@ -1098,17 +1098,10 @@ function library:Init(key)
             TweenService:Create(tabButton, TweenTable["tab_text_colour"], {TextColor3 = Color3.fromRGB(159, 115, 255)}):Play()
         end)
 
-		local function UpdatePageSize()
-		    page.CanvasSize = UDim2.new(
-		        0, pageLayout.AbsoluteContentSize.X + 13,
-		        0, pageLayout.AbsoluteContentSize.Y + 13
-		    )
-		
-		    selectorContainer.Size = UDim2.fromOffset(
-		        394,
-		        pageLayout.AbsoluteContentSize.Y
-		    )
-		end
+        local function UpdatePageSize()
+            local correction = pageLayout.AbsoluteContentSize
+            page.CanvasSize = UDim2.new(0, correction.X+13, 0, correction.Y+13)
+        end
 
 
         page.ChildAdded:Connect(UpdatePageSize)
