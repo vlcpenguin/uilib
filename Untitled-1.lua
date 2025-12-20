@@ -3138,8 +3138,8 @@ function library:Init(key)
                         if v.Text == option then
                             v:Destroy()
                             selectorContainer.Size = UDim2.new(0, 394, 0, Val - RemoveAmount)
-                            selectorTwo.Size = UDim2.new(0, 394, 0, Val + RemoveAmount)
-                            selector.Size = UDim2.new(0, 396, 0, (Val + RemoveAmount) + 2)
+                            selectorTwo.Size = UDim2.new(0, 394, 0, Val - RemoveAmount)
+                            selector.Size = UDim2.new(0, 396, 0, (Val - RemoveAmount) + 2)
                             selectorFrame.Size = UDim2.new(0, 396, 0, (Val + 6) - 20)
                         end
                     end
