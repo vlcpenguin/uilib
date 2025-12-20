@@ -3081,77 +3081,89 @@ function library:Init(key)
 			UpdatePageSize()
 			local SelectorFunctions = {}
 			local AddAmount = 0
-			function SelectorFunctions:AddOption(new, callback_f)
-				new = new or "option"
-				list[new] = new
 
-				local optionButton = Instance.new("TextButton")
+function UpdateSelectorSize()
+    local count = 0
 
-				AddAmount = AddAmount + 20
+    for _, v in pairs(selectorContainer:GetChildren()) do
+        if v:IsA("TextButton") then
+            count += 1
+        end
+    end
 
-				optionButton.Name = "optionButton"
-				optionButton.Parent = selectorContainer
-				optionButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-				optionButton.BackgroundTransparency = 1.000
-				optionButton.Size = UDim2.new(0, 394, 0, 20)
-				optionButton.AutoButtonColor = false
-				optionButton.Font = Enum.Font.Code
-				optionButton.Text = new
-				optionButton.TextColor3 = Color3.fromRGB(140, 140, 140)
-				optionButton.TextSize = 14.000
-				if optionButton.Text == default then
-					optionButton.TextColor3 = Color3.fromRGB(159, 115, 255)
-					callback(selectorText.Text)
-				end
+    local height = count * 20
 
-				optionButton.MouseButton1Click:Connect(function()
-					for z,x in next, selectorContainer:GetChildren() do
-						if x:IsA("TextButton") then
-							TweenService:Create(x, TweenTable["selector"], {TextColor3 = Color3.fromRGB(140, 140, 140)}):Play()
-						end
-					end
-					TweenService:Create(optionButton, TweenTable["selector"], {TextColor3 = Color3.fromRGB(159, 115, 255)}):Play()
-					selectorText.Text = optionButton.Text
-					callback(optionButton.Text)
-				end)
+    selectorContainer.Size = UDim2.new(0, 394, 0, height)
+    selectorTwo.Size = UDim2.new(0, 394, 0, height)
+    selector.Size = UDim2.new(0, 396, 0, height + 2)
+    selectorFrame.Size = UDim2.new(0, 396, 0, height + 26)
+end
 
-				checkSizes()
-				selectorContainer.Size = UDim2.new(0, 394, 0, Val + AddAmount)
-				selectorTwo.Size = UDim2.new(0, 394, 0, Val + AddAmount)
-				selector.Size = UDim2.new(0, 396, 0, (Val + AddAmount) + 2)
-				selectorFrame.Size = UDim2.new(0, 396, 0, (Val + AddAmount) + 26)
 
-				UpdatePageSize()
-				checkSizes()
-				return SelectorFunctions
-			end
+function SelectorFunctions:AddOption(new, callback_f)
+    new = new or "option"
+    list[new] = new
+
+    local optionButton = Instance.new("TextButton")
+
+
+    optionButton.Name = "optionButton"
+    optionButton.Parent = selectorContainer
+    optionButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    optionButton.BackgroundTransparency = 1.000
+    optionButton.Size = UDim2.new(0, 394, 0, 20)
+    optionButton.AutoButtonColor = false
+    optionButton.Font = Enum.Font.Code
+    optionButton.Text = new
+    optionButton.TextColor3 = Color3.fromRGB(140, 140, 140)
+    optionButton.TextSize = 14.000
+
+    optionButton.MouseButton1Click:Connect(function()
+        for _, x in pairs(selectorContainer:GetChildren()) do
+            if x:IsA("TextButton") then
+                TweenService:Create(x, TweenTable["selector"], {
+                    TextColor3 = Color3.fromRGB(140, 140, 140)
+                }):Play()
+            end
+        end
+
+        TweenService:Create(optionButton, TweenTable["selector"], {
+            TextColor3 = Color3.fromRGB(159, 115, 255)
+        }):Play()
+
+        selectorText.Text = optionButton.Text
+        callback(optionButton.Text)
+    end)
+
+
+    UpdateSelectorSize()
+
+    return SelectorFunctions
+end
+
 			--
 			local RemoveAmount = 0
-			function SelectorFunctions:RemoveOption(option)
-				list[option] = nil
+function SelectorFunctions:RemoveOption(option)
+    list[option] = nil
 
-				RemoveAmount = RemoveAmount + 20
-				AddAmount = AddAmount - 20
 
-				for i,v in pairs(selectorContainer:GetDescendants()) do
-					if v:IsA("TextButton") then
-						if v.Text == option then
-							v:Destroy()
-                            selectorContainer.Size = UDim2.new(0, 394, 0, Val - RemoveAmount)
-                            selectorTwo.Size = UDim2.new(0, 394, 0, Val - RemoveAmount)
-                            selectorFrame.Size = UDim2.new(0, 396, 0, (Val + 6) - 20)
-						end
-					end
-				end
+    for _, v in pairs(selectorContainer:GetChildren()) do
+        if v:IsA("TextButton") and v.Text == option then
+            v:Destroy()
+            break
+        end
+    end
 
-				if selectorText.Text == option then
-					selectorText.Text = ". . ."
-				end
+    if selectorText.Text == option then
+        selectorText.Text = ". . ."
+    end
 
-				UpdatePageSize()
-				checkSizes()
-				return SelectorFunctions
-			end
+
+    UpdateSelectorSize() -- ✅ NEW
+
+    return SelectorFunctions
+end
+
 			--
 			function SelectorFunctions:SetFunction(new)
 				new = new or callback
@@ -3575,6 +3587,7 @@ function library:Init(key)
 	return TabLibrary
 end
 return library
+
 
 
 
