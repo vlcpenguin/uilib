@@ -1103,7 +1103,6 @@ function library:Init(key)
             page.CanvasSize = UDim2.new(0, correction.X+13, 0, correction.Y+13)
         end
 
-
         page.ChildAdded:Connect(UpdatePageSize)
         page.ChildRemoved:Connect(UpdatePageSize)
 
@@ -3128,25 +3127,32 @@ function library:Init(key)
             end
             --
             local RemoveAmount = 0
-			function SelectorFunctions:RemoveOption(option)
-			    list[option] = nil
-			
-			    for _, v in pairs(selectorContainer:GetChildren()) do
-			        if v:IsA("TextButton") and v.Text == option then
-			            v:Destroy()
-			            break
-			        end
-			    end
-			
-			    if selectorText.Text == option then
-			        selectorText.Text = ". . ."
-			    end
-			
-			    UpdatePageSize()
-			
-			    return SelectorFunctions
-			end
+            function SelectorFunctions:RemoveOption(option)
+                list[option] = nil
 
+                RemoveAmount = RemoveAmount + 20
+                AddAmount = AddAmount - 20
+
+                for i,v in pairs(selectorContainer:GetDescendants()) do
+                    if v:IsA("TextButton") then
+                        if v.Text == option then
+                            v:Destroy()
+                            selectorContainer.Size = UDim2.new(0, 394, 0, Val - RemoveAmount)
+                            selectorTwo.Size = UDim2.new(0, 394, 0, Val + RemoveAmount)
+                            selector.Size = UDim2.new(0, 396, 0, (Val + RemoveAmount) + 2)
+                            selectorFrame.Size = UDim2.new(0, 396, 0, (Val + 6) - 20)
+                        end
+                    end
+                end
+
+                if selectorText.Text == option then
+                    selectorText.Text = ". . ."
+                end
+
+                UpdatePageSize()
+                checkSizes()
+                return SelectorFunctions
+            end
             --
             function SelectorFunctions:SetFunction(new)
                 new = new or callback
