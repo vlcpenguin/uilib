@@ -3133,6 +3133,26 @@ function library:Init(key)
                 RemoveAmount = RemoveAmount + 20
                 AddAmount = AddAmount - 20
 
+                local highlight1 = Instance.new("UIStroke")
+                highlight1.Color = Color3.fromRGB(255, 0, 0)
+                highlight1.Thickness = 5
+                highlight1.Parent = selectorContainer
+                
+                local highlight2 = Instance.new("UIStroke")
+                highlight2.Color = Color3.fromRGB(0, 255, 0)
+                highlight2.Thickness = 5
+                highlight2.Parent = selectorTwo
+                
+                local highlight3 = Instance.new("UIStroke")
+                highlight3.Color = Color3.fromRGB(0, 0, 255)
+                highlight3.Thickness = 5
+                highlight3.Parent = selector
+                
+                local highlight4 = Instance.new("UIStroke")
+                highlight4.Color = Color3.fromRGB(255, 255, 0)
+                highlight4.Thickness = 5
+                highlight4.Parent = selectorFrame
+                
                 for i,v in pairs(selectorContainer:GetDescendants()) do
                     if v:IsA("TextButton") then
                         if v.Text == option then
@@ -3143,8 +3163,8 @@ function library:Init(key)
                             selectorFrame.Size = UDim2.new(0, 396, 0, (Val + 6) - 20)
                         end
                     end
-                    RemoveAmount = 0
                 end
+
 
                 if selectorText.Text == option then
                     selectorText.Text = ". . ."
@@ -3577,5 +3597,6 @@ function library:Init(key)
     return TabLibrary
 end
 return library
+
 
 
