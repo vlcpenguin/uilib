@@ -3133,21 +3133,25 @@ function library:Init(key)
                 RemoveAmount = RemoveAmount + 20
                 AddAmount = AddAmount - 20
 
+                -- Red for selectorContainer
                 local highlight1 = Instance.new("UIStroke")
                 highlight1.Color = Color3.fromRGB(255, 0, 0)
                 highlight1.Thickness = 5
                 highlight1.Parent = selectorContainer
                 
+                -- Green for selectorTwo
                 local highlight2 = Instance.new("UIStroke")
                 highlight2.Color = Color3.fromRGB(0, 255, 0)
                 highlight2.Thickness = 5
                 highlight2.Parent = selectorTwo
                 
+                -- Blue for selector
                 local highlight3 = Instance.new("UIStroke")
                 highlight3.Color = Color3.fromRGB(0, 0, 255)
                 highlight3.Thickness = 5
                 highlight3.Parent = selector
                 
+                -- Yellow for selectorFrame
                 local highlight4 = Instance.new("UIStroke")
                 highlight4.Color = Color3.fromRGB(255, 255, 0)
                 highlight4.Thickness = 5
@@ -3164,6 +3168,7 @@ function library:Init(key)
                         end
                     end
                 end
+
 
 
                 if selectorText.Text == option then
@@ -3597,6 +3602,7 @@ function library:Init(key)
     return TabLibrary
 end
 return library
+
 
 
 
