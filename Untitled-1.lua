@@ -3161,7 +3161,6 @@ function library:Init(key)
                     if v:IsA("TextButton") then
                         if v.Text == option then
                             v:Destroy()
-                            selectorContainer.Size = UDim2.new(0, 394, 0, Val + RemoveAmount)
                         end
                     end
                 end
@@ -3599,6 +3598,7 @@ function library:Init(key)
     return TabLibrary
 end
 return library
+
 
 
 
