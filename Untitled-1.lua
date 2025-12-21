@@ -3170,6 +3170,12 @@ function library:Init(key)
                 if selectorText.Text == option then
                     selectorText.Text = ". . ."
                 end
+  
+                checkSizes()
+                selectorContainer.Size = UDim2.new(0, 394, 0, Val + AddAmount)
+                selectorTwo.Size = UDim2.new(0, 394, 0, Val + AddAmount)
+                selector.Size = UDim2.new(0, 396, 0, (Val + AddAmount) + 2)
+                selectorFrame.Size = UDim2.new(0, 396, 0, (Val + AddAmount) + 26)
 
                 UpdatePageSize()
                 checkSizes()
@@ -3598,6 +3604,7 @@ function library:Init(key)
     return TabLibrary
 end
 return library
+
 
 
 
